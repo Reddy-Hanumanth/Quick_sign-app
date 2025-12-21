@@ -1,4 +1,4 @@
- const colorpicker = document.getElementById("colorpicker")
+        const colorpicker = document.getElementById("colorpicker")
         const canvaColor = document.getElementById("canvaColor")
         const canvas = document.getElementById("mycanva")
         const clearButton = document.getElementById("clearButton");
@@ -8,9 +8,17 @@
 
         const ctx = canvas.getContext('2d')
 
+        // Missing variables for drawing state
+// let isDrawing = false; 
+// let lastX = 0; 
+// let lastY = 0;
+
         colorpicker.addEventListener('change', (e) => {
             ctx.strokeStyle = e.target.value;
             ctx.fillStyle = e.target.value;
+        })
+        fontpicker.addEventListener('change',(e)=>{
+            ctx.lineWidth = e.target.value;
         })
 
         canvas.addEventListener('mousedown', (e) => {
@@ -25,12 +33,10 @@
                 ctx.moveTo(lastX, lastY)
                 ctx.lineTo(e.offsetX,e.offsetY);
                 ctx.stroke()
-
                 lastX = e.offsetX;
                 lastY = e.offsetY;
             }
         })
-
 
 
         canvas.addEventListener('mouseup',(e)=>{

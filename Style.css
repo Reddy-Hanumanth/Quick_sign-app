@@ -17,6 +17,17 @@
             margin: 20px 0 20px 0;
         }
 
+        @media (max-width:760px) {
+            .top,.bottom{
+                display: flex;
+                flex-direction: column;
+            }
+
+            .canvas{
+                height: 300px;
+                width: 300px;
+            }
+        }
         .black,
         input,
         select,
